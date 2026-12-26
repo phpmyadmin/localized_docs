@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 17:15+0000\n"
+"PO-Revision-Date: 2026-12-26 17:16+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -1481,6 +1481,11 @@ msgid ""
 "configure the path to the socket with :config:option:`$cfg['Servers'][$i]"
 "['socket']`."
 msgstr ""
+"MySQL hanterar värdnamnet ``localhost`` särskilt och använder då en "
+"socketbaserad anslutning. För att använda TCP/IP anger du en IP-adress eller "
+"ett värdnamn, till exempel ``127.0.0.1`` eller ``db.example.com``. Sökvägen "
+"till socketen kan du konfigurera med "
+":config:option:`$cfg['Servers'][$i]['socket']`."
 
 #: ../phpmyadmin/docs/config.rst:271
 msgid ""
@@ -1825,6 +1830,10 @@ msgid ""
 "connection type based on host, so it could lead to unexpected results. "
 "Please set :config:option:`$cfg['Servers'][$i]['host']` accordingly instead."
 msgstr ""
+"Inställningen används inte längre från och med 4.7.0. MySQL avgör "
+"anslutningstypen utifrån värden, vilket annars kunde ge oväntade resultat. "
+"Ange i stället ett lämpligt värde för "
+":config:option:`$cfg['Servers'][$i]['host']`."
 
 # e37b88b4983d4277875e74f78792b240
 #: ../phpmyadmin/docs/config.rst:494
@@ -4364,6 +4373,8 @@ msgid ""
 "Defines whether to display the :guilabel:`PHP information` or not at the "
 "starting main (right) frame."
 msgstr ""
+"Anger om :guilabel:`PHP information` ska visas i den inledande huvudpanelen "
+"till höger."
 
 # 6b9c47b217744c108bfa17d4f6c34334
 #: ../phpmyadmin/docs/config.rst:2467
@@ -4371,6 +4382,8 @@ msgid ""
 "Please note that to block the usage of ``phpinfo()`` in scripts, you have to "
 "put this in your :file:`php.ini`:"
 msgstr ""
+"Observera att du måste lägga till följande i :file:`php.ini` för att "
+"blockera användningen av ``phpinfo()`` i skript:"
 
 # d86744d855ea472fbd5590df874d092d
 #: ../phpmyadmin/docs/config.rst:2476
@@ -4378,6 +4391,9 @@ msgid ""
 "Enabling phpinfo page will leak quite a lot of information about server "
 "setup. Is it not recommended to enable this on shared installations."
 msgstr ""
+"Om sidan med phpinfo aktiveras röjs en hel del information om serverns "
+"konfiguration. Det rekommenderas inte att aktivera den i delade "
+"installationer."
 
 # ea7e04ce86434960935fc3f0dd113767
 #: ../phpmyadmin/docs/config.rst:2479
@@ -4385,6 +4401,8 @@ msgid ""
 "This might also make easier some remote attacks on your installations, so "
 "enable this only when needed."
 msgstr ""
+"Det kan också underlätta vissa fjärrangrepp mot installationerna. Aktivera "
+"därför detta bara när det behövs."
 
 #: ../phpmyadmin/docs/config.rst:2487
 msgid ""
@@ -4392,6 +4410,9 @@ msgid ""
 "the starting main (right) frame. This setting does not check MySQL commands "
 "entered directly."
 msgstr ""
+"Anger om länken :guilabel:`Change password` ska visas i den inledande "
+"huvudpanelen till höger. Inställningen kontrollerar inte MySQL-kommandon som "
+"anges direkt."
 
 #: ../phpmyadmin/docs/config.rst:2491
 msgid ""
@@ -4409,6 +4430,9 @@ msgid ""
 "starting main (right) frame. This setting does not check MySQL commands "
 "entered directly."
 msgstr ""
+"Anger om formuläret för att skapa en databas ska visas i den inledande "
+"huvudpanelen till höger. Inställningen kontrollerar inte MySQL-kommandon som "
+"anges direkt."
 
 #: ../phpmyadmin/docs/config.rst:2510
 msgid ""
@@ -8960,6 +8984,8 @@ msgid ""
 "phpMyAdmin does authenticate against MySQL server you're using, so to "
 "recover from phpMyAdmin password loss, you need to recover at MySQL level."
 msgstr ""
+"phpMyAdmin autentiserar mot den MySQL-server du använder. Om du har förlorat "
+"lösenordet till phpMyAdmin måste du därför återställa det i MySQL."
 
 #: ../phpmyadmin/docs/faq.rst:134
 msgid ""
@@ -8975,6 +9001,8 @@ msgid ""
 "If you are using MySQL server installed by your hosting provider, please "
 "contact their support to recover the password for you."
 msgstr ""
+"Om du använder en MySQL-server som din webbhotellsleverantör har installerat "
+"ska du kontakta leverantörens support för att återställa lösenordet."
 
 # 2c7b67fad458440a96344bd12470e4a5
 #: ../phpmyadmin/docs/faq.rst:143
@@ -8998,6 +9026,9 @@ msgid ""
 "``user`` and ``password``. Please modify your column names to align with "
 "current standards."
 msgstr ""
+"I tidigare MySQL-versioner hette kolumnerna ``User`` och ``Password`` i "
+"stället ``user`` och ``password``. Ändra kolumnnamnen så att de följer "
+"nuvarande standard."
 
 # de6393cd33f74252a04e11bf6d584113
 #: ../phpmyadmin/docs/faq.rst:162
@@ -12674,6 +12705,13 @@ msgid ""
 "parameters.html#sysvar_innodb_strict_mode>`_ would define if this would be "
 "reported as a warning or as an error."
 msgstr ""
+"Om du får fel som *#1031 - Table storage engine for 'table_name' doesn't "
+"have this option* när du importerar dumpar från MySQL-servrar före 5.7.7 "
+"till version 5.7.7 eller senare kan det bero på att ROW_FORMAT=FIXED inte "
+"stöds för InnoDB-tabeller. Värdet för `innodb_strict_mode <https://"
+"dev.mysql.com/doc/refman/5.7/en/innodb-"
+"parameters.html#sysvar_innodb_strict_mode>`_ avgör dessutom om detta "
+"rapporteras som en varning eller ett fel."
 
 #: ../phpmyadmin/docs/faq.rst:2178
 msgid ""
@@ -16340,6 +16378,12 @@ msgid ""
 "volume when invoking docker using `-v /some/local/directory/"
 "config.user.inc.php:/etc/phpmyadmin/config.user.inc.php` parameters."
 msgstr ""
+"Du kan dessutom justera konfigurationen med :file:`/etc/phpmyadmin/"
+"config.user.inc.php`. Om filen finns läses den in efter att konfigurationen "
+"har skapats från miljövariablerna ovan, så att du kan åsidosätta valfri "
+"konfigurationsvariabel. Du kan lägga till konfigurationen som en volym när "
+"du startar Docker med parametrarna `-v /some/local/directory/"
+"config.user.inc.php:/etc/phpmyadmin/config.user.inc.php`."
 
 # 4724582d2bc44e54ad406be90d4dbc4d
 #: ../phpmyadmin/docs/setup.rst:446
@@ -16347,6 +16391,8 @@ msgid ""
 "Note that the supplied configuration file is applied after :ref:`docker-"
 "vars`, but you can override any of the values."
 msgstr ""
+"Observera att den medföljande konfigurationsfilen tillämpas efter "
+":ref:`docker-vars`, men du kan åsidosätta alla värden."
 
 #: ../phpmyadmin/docs/setup.rst:449
 msgid ""
@@ -16391,6 +16437,8 @@ msgid ""
 "Directory where PHP sessions are stored. You might want to share this for "
 "example when using :ref:`auth_signon`."
 msgstr ""
+"Katalog där PHP-sessionerna lagras. Du kan behöva dela den, till exempel när "
+"du använder :ref:`auth_signon`."
 
 #: ../phpmyadmin/docs/setup.rst:497
 msgid ":file:`/www/themes/`"
@@ -16483,7 +16531,7 @@ msgstr ""
 msgid ""
 "You then should specify :envvar:`PMA_ABSOLUTE_URI` in the docker-compose "
 "configuration:"
-msgstr ""
+msgstr "Ange sedan :envvar:`PMA_ABSOLUTE_URI` i docker-compose-konfigurationen:"
 
 #: ../phpmyadmin/docs/setup.rst:655
 msgid "IBM Cloud"
@@ -16597,6 +16645,9 @@ msgid ""
 "setup feature. The file can be generated using the setup and you can "
 "download it for upload to the server."
 msgstr ""
+"I stället för att redigera :file:`config.inc.php` manuellt kan du använda "
+"phpMyAdmins installationsfunktion. Där kan du skapa filen och hämta den för "
+"uppladdning till servern."
 
 # c4333be219e748d28f031d37b23747ec
 #: ../phpmyadmin/docs/setup.rst:743
@@ -16606,6 +16657,10 @@ msgid ""
 "server, you need to use the :guilabel:`Download` button to save them to your "
 "computer and then upload to the server."
 msgstr ""
+"Öppna sedan webbläsaren och gå till platsen där du installerade phpMyAdmin "
+"med suffixet ``/setup``. Ändringarna sparas inte på servern. Använd knappen "
+":guilabel:`Download` för att spara dem på datorn och ladda sedan upp dem "
+"till servern."
 
 #: ../phpmyadmin/docs/setup.rst:748
 msgid ""
@@ -17210,6 +17265,11 @@ msgid ""
 "to implement script to return the credentials "
 "(see :config:option:`$cfg['Servers'][$i]['SignonScript']`)."
 msgstr ""
+"Det andra programmet måste lagra inloggningsuppgifterna i sessionsdata (se "
+":config:option:`$cfg['Servers'][$i]['SignonSession']` och "
+":config:option:`$cfg['Servers'][$i]['SignonCookieParams']`), eller så "
+"behöver du skapa ett skript som returnerar uppgifterna (se "
+":config:option:`$cfg['Servers'][$i]['SignonScript']`)."
 
 # dbd12854ee2b43f9a46a8c13de7ac369
 #: ../phpmyadmin/docs/setup.rst:1158
@@ -17255,6 +17315,11 @@ msgid ""
 "['SignonScript']`, :config:option:`$cfg['Servers'][$i]"
 "['SignonURL']`, :ref:`example-signon`"
 msgstr ""
+":config:option:`$cfg['Servers'][$i]['auth_type']`, "
+":config:option:`$cfg['Servers'][$i]['SignonSession']`, "
+":config:option:`$cfg['Servers'][$i]['SignonCookieParams']`, "
+":config:option:`$cfg['Servers'][$i]['SignonScript']`, "
+":config:option:`$cfg['Servers'][$i]['SignonURL']`, :ref:`example-signon`"
 
 #: ../phpmyadmin/docs/setup.rst:1195
 msgid "Config authentication mode"
