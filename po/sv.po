@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 09:14+0000\n"
+"PO-Revision-Date: 2026-12-26 09:18+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -1914,6 +1914,8 @@ msgid ""
 "Whether config or cookie or :term:`HTTP` or signon authentication should be "
 "used for this server."
 msgstr ""
+"Vilket autentiseringsläge som ska användas för servern, config, cookie, "
+":term:`HTTP` eller signon."
 
 #: ../phpmyadmin/docs/config.rst:610
 msgid ""
@@ -1933,6 +1935,8 @@ msgid ""
 "'http' authentication allows you to log in as any valid MySQL user via HTTP-"
 "Auth."
 msgstr ""
+"Autentiseringsläget 'http' låter dig logga in som valfri giltig MySQL-"
+"användare via HTTP-Auth."
 
 #: ../phpmyadmin/docs/config.rst:616
 msgid ""
@@ -1981,7 +1985,7 @@ msgstr ""
 # 5f4c5a894a194c068ec9e7931012d372
 #: ../phpmyadmin/docs/config.rst:658
 msgid "``'root'``"
-msgstr ""
+msgstr "``'root'``"
 
 #: ../phpmyadmin/docs/config.rst:665
 msgid ""
@@ -2003,6 +2007,11 @@ msgid ""
 "password for connecting to MySQL. Password login is still tried first, but "
 "as fallback, no password method is tried."
 msgstr ""
+"Tillåt ett inloggningsförsök utan lösenord om inloggningen med lösenord "
+"misslyckas. Detta kan användas med http-autentisering när autentiseringen "
+"sker på annat sätt och phpMyAdmin hämtar användarnamnet därifrån och "
+"ansluter till MySQL med tomt lösenord. Inloggning med lösenord provas "
+"fortfarande först, men vid behov provas även metoden utan lösenord."
 
 #: ../phpmyadmin/docs/config.rst:690
 msgid ""
@@ -2015,7 +2024,7 @@ msgstr ""
 # 6fc10084dff146878a697ebdad9733ee
 #: ../phpmyadmin/docs/config.rst:696 ../phpmyadmin/docs/config.rst:2219
 msgid "string or array"
-msgstr ""
+msgstr "sträng eller array"
 
 # 2c413b6ecca242bf93730da7575cb14d
 #: ../phpmyadmin/docs/config.rst:699
@@ -2026,6 +2035,11 @@ msgid ""
 "want to use literal instances of these characters, escape them (I.E. use "
 "``'my\\_db'`` and not ``'my_db'``)."
 msgstr ""
+"Om värdet är ett databasnamn eller en array med databasnamn visas endast "
+"dessa databaser för användaren. Sedan phpMyAdmin 2.2.1 kan namnen innehålla "
+"MySQL-jokertecknen (\"\\_\" och \"%\"). Om du vill använda tecknen "
+"bokstavligt måste du skriva ett omvänt snedstreck före dem (använd till "
+"exempel ``'my\\_db'`` och inte ``'my_db'``)."
 
 # d88fcfa0d73b42298426b9d0cafb87be
 #: ../phpmyadmin/docs/config.rst:705
@@ -2036,11 +2050,15 @@ msgid ""
 "server**. If set, it just means only these databases will be displayed but "
 "**not that all other databases can't be used.**"
 msgstr ""
+"Inställningen minskar serverbelastningen eftersom servern inte behöver "
+"skicka MySQL-förfrågningar för att bygga listan över tillgängliga databaser. "
+"**Den ersätter dock inte MySQL-serverns behörighetsregler**. Om värdet anges "
+"visas bara dessa databaser, men **andra databaser kan fortfarande användas**."
 
 # a7cec7edf8b241aaa1357526e10c708f
 #: ../phpmyadmin/docs/config.rst:711
 msgid "An example of using more that one database:"
-msgstr ""
+msgstr "Ett exempel med flera databaser"
 
 # 244584fc6d4b40fabf243c344668afe0
 #: ../phpmyadmin/docs/config.rst:717
@@ -2048,6 +2066,8 @@ msgid ""
 "Previous versions permitted to specify the display order of the database "
 "names via this directive."
 msgstr ""
+"Tidigare versioner gjorde det möjligt att ange visningsordningen för "
+"databasnamnen med detta direktiv."
 
 # c417c398c3f947dc99b16fbccd3f2602
 #: ../phpmyadmin/docs/config.rst:726
@@ -2058,11 +2078,16 @@ msgid ""
 "privilege system.  For example, to hide all databases starting with the "
 "letter \"a\", use"
 msgstr ""
+"Reguljärt uttryck för att dölja vissa databaser för användare utan "
+"behörighet. Det döljer dem bara i listan. Användaren kan fortfarande komma "
+"åt dem, till exempel via fältet för SQL-frågor. Använd MySQL:s "
+"behörighetssystem för att begränsa åtkomsten. För att dölja alla databaser "
+"som börjar med bokstaven \"a\", använd"
 
 # 4f93ac9cf6664a6abf8c75b53730f32a
 #: ../phpmyadmin/docs/config.rst:736
 msgid "and to hide both \"db1\" and \"db2\" use"
-msgstr ""
+msgstr "och för att dölja både \"db1\" och \"db2\", använd"
 
 #: ../phpmyadmin/docs/config.rst:742
 msgid ""
@@ -2079,6 +2104,10 @@ msgid ""
 "on your system, for example. For HTTP auth, all non-US-ASCII characters will "
 "be stripped."
 msgstr ""
+"Användbart när phpMyAdmin har flera serverposter. Om strängen anges visas "
+"den i stället för värdnamnet i huvudsidans rullgardinsmeny. Det kan till "
+"exempel vara användbart om du bara vill visa vissa databaser i systemet. Vid "
+"HTTP-autentisering tas alla tecken utanför US-ASCII bort."
 
 #: ../phpmyadmin/docs/config.rst:761
 msgid "``'mysqli'``"
@@ -2102,7 +2131,7 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:778
 msgid ""
 "The name of the database containing the phpMyAdmin configuration storage."
-msgstr ""
+msgstr "Namnet på databasen som innehåller phpMyAdmins konfigurationslager."
 
 # b2d98778b4ec4f0e98263704f39b8bd5
 #: ../phpmyadmin/docs/config.rst:781
@@ -2111,6 +2140,8 @@ msgid ""
 "of this feature, and for a quick way of creating this database and the "
 "needed tables."
 msgstr ""
+"Se avsnittet :ref:`linked-tables` för fördelarna med funktionen och ett "
+"snabbt sätt att skapa databasen och de tabeller som behövs."
 
 # 9e79df753b514fcda2e8740562658f61
 #: ../phpmyadmin/docs/config.rst:785
@@ -2121,6 +2152,11 @@ msgid ""
 "a multi-user installation, set this parameter to the name of your central "
 "database containing the phpMyAdmin configuration storage."
 msgstr ""
+"Om du är ensam användare av installationen kan du lagra specialtabellerna i "
+"din nuvarande databas. Ange då databasnamnet i "
+":config:option:`$cfg['Servers'][$i]['pmadb']`. För en installation med flera "
+"användare anger du namnet på den centrala databasen med phpMyAdmins "
+"konfigurationslager."
 
 #: ../phpmyadmin/docs/config.rst:794 ../phpmyadmin/docs/config.rst:811
 #: ../phpmyadmin/docs/config.rst:854 ../phpmyadmin/docs/config.rst:879
@@ -2141,6 +2177,8 @@ msgid ""
 "Since release 2.2.0 phpMyAdmin allows users to bookmark queries. This can be "
 "useful for queries you often run. To allow the usage of this functionality:"
 msgstr ""
+"Sedan version 2.2.0 kan användare bokmärka frågor i phpMyAdmin. Det är "
+"användbart för frågor som du kör ofta. För att aktivera funktionen"
 
 # 1cbb25f890b444348ee6b18c1a89a381
 # cbc58a5278224b48b877cde528784c04
@@ -2166,12 +2204,15 @@ msgid ""
 "set up :config:option:`$cfg['Servers'][$i]['pmadb']` and the phpMyAdmin "
 "configuration storage"
 msgstr ""
+"konfigurera :config:option:`$cfg['Servers'][$i]['pmadb']` och phpMyAdmins "
+"konfigurationslager"
 
 # f5c0c3976cd143cdaa5e565f6e745652
 #: ../phpmyadmin/docs/config.rst:804
 msgid ""
 "enter the table name in :config:option:`$cfg['Servers'][$i]['bookmarktable']`"
 msgstr ""
+"ange tabellnamnet i :config:option:`$cfg['Servers'][$i]['bookmarktable']`"
 
 #: ../phpmyadmin/docs/config.rst:806 ../phpmyadmin/docs/config.rst:843
 #: ../phpmyadmin/docs/config.rst:872 ../phpmyadmin/docs/config.rst:984
@@ -2191,12 +2232,17 @@ msgid ""
 "column is a key in another table (a foreign key). phpMyAdmin currently uses "
 "this to:"
 msgstr ""
+"Sedan version 2.2.4 kan du i en särskild relationstabell ange vilken kolumn "
+"som är en nyckel i en annan tabell (en främmande nyckel). phpMyAdmin "
+"använder detta för att"
 
 #: ../phpmyadmin/docs/config.rst:820
 msgid ""
 "make clickable, when you browse the master table, the data values that point "
 "to the foreign table;"
 msgstr ""
+"göra datavärden som pekar på den andra tabellen klickbara när du bläddrar i "
+"huvudtabellen"
 
 #: ../phpmyadmin/docs/config.rst:822
 msgid ""
@@ -2211,17 +2257,22 @@ msgid ""
 "in edit/insert mode, display a drop-down list of possible foreign keys (key "
 "value and \"display column\" are shown) (see :ref:`faq6_21`)"
 msgstr ""
+"visa en rullgardinslista över möjliga främmande nycklar vid redigering eller "
+"infogning (nyckelvärdet och visningskolumnen visas), se :ref:`faq6_21`"
 
 #: ../phpmyadmin/docs/config.rst:827
 msgid ""
 "display links on the table properties page, to check referential integrity "
 "(display missing foreign keys) for each described key;"
 msgstr ""
+"visa länkar på tabellens egenskapssida för att kontrollera "
+"referensintegriteten (visa saknade främmande nycklar) för varje angiven "
+"nyckel"
 
 # b30f44f03b52430f9185755b6a409061
 #: ../phpmyadmin/docs/config.rst:829
 msgid "in query-by-example, create automatic joins (see :ref:`faq6_6`)"
-msgstr ""
+msgstr "skapa automatiska kopplingar i frågeexempel, se :ref:`faq6_6`"
 
 #: ../phpmyadmin/docs/config.rst:830
 msgid ""
@@ -2231,7 +2282,7 @@ msgstr ""
 
 #: ../phpmyadmin/docs/config.rst:833
 msgid "The keys can be numeric or character."
-msgstr ""
+msgstr "Nycklarna kan bestå av tal eller tecken."
 
 #: ../phpmyadmin/docs/config.rst:835 ../phpmyadmin/docs/config.rst:902
 #: ../phpmyadmin/docs/config.rst:965 ../phpmyadmin/docs/config.rst:1015
@@ -2240,7 +2291,7 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:1205 ../phpmyadmin/docs/config.rst:1223
 #: ../phpmyadmin/docs/config.rst:1259 ../phpmyadmin/docs/config.rst:1336
 msgid "To allow the usage of this functionality:"
-msgstr ""
+msgstr "För att aktivera funktionen"
 
 # fab570d591f84e6b9d45eb61add16f17
 #: ../phpmyadmin/docs/config.rst:838
@@ -2248,6 +2299,8 @@ msgid ""
 "put the relation table name in :config:option:`$cfg['Servers'][$i]"
 "['relation']`"
 msgstr ""
+"ange relationstabellens namn i "
+":config:option:`$cfg['Servers'][$i]['relation']`"
 
 # 3557fb4934624503a78085f9e051551b
 #: ../phpmyadmin/docs/config.rst:839
@@ -2256,6 +2309,9 @@ msgid ""
 "want to use this feature, click :guilabel:`Structure/Relation view/` and "
 "choose foreign columns."
 msgstr ""
+"öppna sedan phpMyAdmin som vanlig användare, klicka på :guilabel:`Structure/"
+"Relation view/` för varje tabell där du vill använda funktionen och välj de "
+"främmande kolumnerna"
 
 # 8eeba7cbd5b14891978d73f8ce4e50a1
 #: ../phpmyadmin/docs/config.rst:847
@@ -2263,6 +2319,9 @@ msgid ""
 "In the current version, ``master_db`` must be the same as ``foreign_db``. "
 "Those columns have been put in future development of the cross-db relations."
 msgstr ""
+"I den nuvarande versionen måste ``master_db`` vara samma som ``foreign_db``. "
+"Kolumnerna har lagts till inför framtida utveckling av relationer mellan "
+"databaser."
 
 #: ../phpmyadmin/docs/config.rst:859
 msgid ""
@@ -2278,6 +2337,8 @@ msgid ""
 "put the table name in :config:option:`$cfg['Servers'][$i]['table\\_info']` "
 "(e.g. ``pma__table_info``)"
 msgstr ""
+"ange tabellnamnet i :config:option:`$cfg['Servers'][$i]['table\\_info']` "
+"(till exempel ``pma__table_info``)"
 
 # 1cf023fa42974259b0e80572897ac427
 #: ../phpmyadmin/docs/config.rst:868
@@ -2285,13 +2346,13 @@ msgid ""
 "then for each table where you want to use this feature, click \"Structure/"
 "Relation view/Choose column to display\" to choose the column."
 msgstr ""
+"klicka sedan på \"Structure/Relation view/Choose column to display\" för "
+"varje tabell där du vill använda funktionen och välj kolumnen"
 
 # fff287b64cf04cf4a9ae1d859b322f11
 #: ../phpmyadmin/docs/config.rst:874
-#, fuzzy
-#| msgid ":ref:`glossary`"
 msgid ":ref:`faqdisplay`"
-msgstr ": ref: 'ordlista'"
+msgstr ":ref:`faqdisplay`"
 
 #: ../phpmyadmin/docs/config.rst:882
 msgid ""
@@ -2321,6 +2382,8 @@ msgid ""
 "put the correct table names in :config:option:`$cfg['Servers'][$i]"
 "['table\\_coords']` and :config:option:`$cfg['Servers'][$i]['pdf\\_pages']`"
 msgstr ""
+"ange rätt tabellnamn i :config:option:`$cfg['Servers'][$i]['table\\_"
+"coords']` och :config:option:`$cfg['Servers'][$i]['pdf\\_pages']`"
 
 #: ../phpmyadmin/docs/config.rst:909 ../phpmyadmin/docs/config.rst:1130
 msgid ""
@@ -2331,7 +2394,7 @@ msgstr ""
 # 0e1f2d26b3874d0db8b91e784779b4cc
 #: ../phpmyadmin/docs/config.rst:911
 msgid ":ref:`faqpdf`."
-msgstr ""
+msgstr ":ref:`faqpdf`."
 
 #: ../phpmyadmin/docs/config.rst:921
 msgid ""
@@ -2359,6 +2422,9 @@ msgid ""
 "comments to describe each column for each table. These will then be shown on "
 "the \"printview\"."
 msgstr ""
+"Den här delen behöver uppdateras! Sedan version 2.3.0 kan du lagra "
+"kommentarer som beskriver varje kolumn i varje tabell. De visas sedan i "
+"utskriftsvyn."
 
 #: ../phpmyadmin/docs/config.rst:943
 msgid ""
@@ -2368,6 +2434,10 @@ msgid ""
 "browse view. They can also be shown in a table dump. Please see the relevant "
 "configuration directives later on."
 msgstr ""
+"Sedan version 2.5.0 används kommentarerna på tabellernas egenskapssidor och "
+"i bläddringsvyn. De visas som verktygstips över kolumnnamnet på "
+"egenskapssidan eller inbäddade i tabellhuvudet i bläddringsvyn. De kan också "
+"visas i en tabelldump. Se de berörda konfigurationsdirektiven längre fram."
 
 #: ../phpmyadmin/docs/config.rst:949
 msgid ""
@@ -2397,6 +2467,8 @@ msgid ""
 "put the table name in :config:option:`$cfg['Servers'][$i]['column\\_info']` "
 "(e.g. ``pma__column_info``)"
 msgstr ""
+"ange tabellnamnet i :config:option:`$cfg['Servers'][$i]['column\\_info']` "
+"(till exempel ``pma__column_info``)"
 
 #: ../phpmyadmin/docs/config.rst:970
 msgid ""
@@ -2427,6 +2499,10 @@ msgid ""
 "queries you entered manually into the phpMyAdmin interface. If you don't "
 "want to use a table-based history, you can use the JavaScript-based history."
 msgstr ""
+"Sedan version 2.5.0 kan du spara din :term:`SQL`-historik, det vill säga "
+"alla frågor som du har angett manuellt i phpMyAdmins gränssnitt. Om du inte "
+"vill använda tabellbaserad historik kan du använda den JavaScript-baserade "
+"historiken."
 
 # 930fa06d34d94471a0c816001b9b0438
 #: ../phpmyadmin/docs/config.rst:1007
@@ -2436,11 +2512,15 @@ msgid ""
 "history items you want to have on hold. On every login, this list gets cut "
 "to the maximum amount."
 msgstr ""
+"Då raderas alla historikposter när du stänger fönstret. Med "
+":config:option:`$cfg['QueryHistoryMax']` kan du ange hur många poster du "
+"vill behålla. Vid varje inloggning kortas listan till det angivna antalet."
 
 #: ../phpmyadmin/docs/config.rst:1012
 msgid ""
 "The query history is only available if JavaScript is enabled in your browser."
 msgstr ""
+"Frågehistoriken är bara tillgänglig om JavaScript är aktiverat i webbläsaren."
 
 # 65d1f7c62b3448b8bda7de584a45937b
 #: ../phpmyadmin/docs/config.rst:1018
@@ -2448,6 +2528,8 @@ msgid ""
 "put the table name in :config:option:`$cfg['Servers'][$i]['history']` (e.g. "
 "``pma__history``)"
 msgstr ""
+"ange tabellnamnet i :config:option:`$cfg['Servers'][$i]['history']` (till "
+"exempel ``pma__history``)"
 
 # fee11f37b2f64560b9f1956f02728618
 #: ../phpmyadmin/docs/config.rst:1031
