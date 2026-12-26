@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 17:18+0000\n"
+"PO-Revision-Date: 2026-12-26 17:19+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -1017,6 +1017,9 @@ msgid ""
 "on :config:option:`$cfg['AuthLogSuccess']`) authentication attempts will be "
 "logged according to this directive:"
 msgstr ""
+"Konfigurera var autentiseringshändelser loggas. Misslyckade "
+"autentiseringsförsök, eller alla försök beroende på "
+":config:option:`$cfg['AuthLogSuccess']`, loggas enligt detta direktiv:"
 
 #: ../phpmyadmin/docs/config.rst:90
 msgid "``auto``"
@@ -1035,6 +1038,8 @@ msgid ""
 "Log using syslog, using AUTH facility, on most systems this ends up "
 "in :file:`/var/log/auth.log`."
 msgstr ""
+"Logga med syslog och AUTH-funktionen. På de flesta system hamnar detta i "
+":file:`/var/log/auth.log`."
 
 #: ../phpmyadmin/docs/config.rst:95
 msgid "``php``"
@@ -1067,12 +1072,17 @@ msgid ""
 "web server user, the setup should closely match instructions described "
 "in :config:option:`$cfg['TempDir']`:"
 msgstr ""
+"Om du loggar till en fil måste du se till att dess behörigheter är rätt "
+"inställda för webbserverns användare. Följ i stort sett anvisningarna i "
+":config:option:`$cfg['TempDir']`:"
 
 #: ../phpmyadmin/docs/config.rst:117
 msgid ""
 "Whether to log successful authentication attempts "
 "into :config:option:`$cfg['AuthLog']`."
 msgstr ""
+"Anger om lyckade autentiseringsförsök ska loggas till "
+":config:option:`$cfg['AuthLog']`."
 
 #: ../phpmyadmin/docs/config.rst:125
 msgid "A warning is displayed on the main page if Suhosin is detected."
@@ -1598,6 +1608,8 @@ msgid ""
 "Path to the client key file when using SSL for connecting to the MySQL "
 "server. This is used to authenticate the client to the server."
 msgstr ""
+"Sökväg till klientens nyckelfil vid SSL-anslutning till MySQL-servern. Den "
+"används för att autentisera klienten mot servern."
 
 # 9c5da1c7a9364e8ebb2871b19870eaaa
 #: ../phpmyadmin/docs/config.rst:347
@@ -1627,6 +1639,8 @@ msgid ""
 "Path to the client certificate file when using SSL for connecting to the "
 "MySQL server. This is used to authenticate the client to the server."
 msgstr ""
+"Sökväg till klientens certifikatfil vid SSL-anslutning till MySQL-servern. "
+"Den används för att autentisera klienten mot servern."
 
 #: ../phpmyadmin/docs/config.rst:375
 msgid ""
@@ -1793,6 +1807,9 @@ msgid ""
 "certificate. There is currently no way to disable just this check without "
 "disabling complete SSL verification."
 msgstr ""
+"Sedan PHP 5.6.0 verifieras också att servernamnet stämmer med CN i serverns "
+"certifikat. Det går för närvarande inte att bara stänga av den kontrollen "
+"utan att inaktivera hela SSL-verifieringen."
 
 #: ../phpmyadmin/docs/config.rst:462
 msgid ""
@@ -6286,6 +6303,12 @@ msgid ""
 "['ssl_ca']`, :config:option:`$cfg['Servers'][$i]['ssl_verify']`, <https://"
 "bugs.php.net/bug.php?id=72048>"
 msgstr ""
+":ref:`ssl`, :config:option:`$cfg['Servers'][$i]['ssl']`, "
+":config:option:`$cfg['Servers'][$i]['ssl_key']`, "
+":config:option:`$cfg['Servers'][$i]['ssl_cert']`, "
+":config:option:`$cfg['Servers'][$i]['ssl_ca']`, "
+":config:option:`$cfg['Servers'][$i]['ssl_verify']`, <https://bugs.php.net/"
+"bug.php?id=72048>"
 
 #: ../phpmyadmin/docs/config.rst:4071
 msgid "Amazon RDS Aurora with SSL"
@@ -10089,6 +10112,9 @@ msgid ""
 "blank lines, no spaces, no characters...) neither before the ``<?php`` tag "
 "at the beginning, neither after the ``?>`` tag at the end."
 msgstr ""
+"Redigera :file:`config.inc.php` och kontrollera att det inte finns något "
+"alls, varken tomma rader, blanksteg eller andra tecken, före taggen "
+"``<?php`` i början eller efter taggen ``?>`` i slutet."
 
 # 0f57882e8e074329abc121b30f4989a4
 #: ../phpmyadmin/docs/faq.rst:766
@@ -15614,6 +15640,8 @@ msgid ""
 "`Cross-site request forgery on Wikipedia <https://en.wikipedia.org/wiki/"
 "Cross-site_request_forgery>`_"
 msgstr ""
+"`Cross-site request forgery på Wikipedia <https://en.wikipedia.org/wiki/"
+"Cross-site_request_forgery>`_"
 
 #: ../phpmyadmin/docs/security.rst:59
 msgid "SQL injection"
@@ -15627,6 +15655,10 @@ msgid ""
 "privileges which the logged in user does not poses. E.g. access "
 "the :ref:`linked-tables`."
 msgstr ""
+"Eftersom hela syftet med phpMyAdmin är att köra SQL-frågor är detta inte "
+"vårt främsta bekymmer. SQL-injektion är däremot känsligt när det gäller "
+"MySQL-kontrollanslutningen. Den kan ha ytterligare behörigheter som den "
+"inloggade användaren saknar, till exempel åtkomst till :ref:`linked-tables`."
 
 #: ../phpmyadmin/docs/security.rst:66
 msgid ""
@@ -15649,12 +15681,17 @@ msgid ""
 "way. This is caused by need to work in stateless environment, where there is "
 "no way to protect against such kind of things."
 msgstr ""
+"phpMyAdmin begränsar inte självt antalet autentiseringsförsök. Det beror på "
+"att programmet måste fungera i en tillståndslös miljö, där det inte går att "
+"skydda sig mot sådant på det sättet."
 
 #: ../phpmyadmin/docs/security.rst:80
 msgid ""
 "To mitigate this, you can use Captcha or utilize external tools such as "
 "fail2ban, this is more details described in :ref:`securing`."
 msgstr ""
+"För att minska risken kan du använda CAPTCHA eller externa verktyg som "
+"fail2ban. Detta beskrivs närmare i :ref:`securing`."
 
 #: ../phpmyadmin/docs/security.rst:85
 msgid ""
@@ -15675,6 +15712,12 @@ msgid ""
 "security announcement. You can optionally encrypt your report with PGP key "
 "ID ``DA68AB39218AB947`` with following fingerprint:"
 msgstr ""
+"Om du hittar ett säkerhetsproblem i phpMyAdmins programkod ska du kontakta "
+"`phpMyAdmins säkerhetsteam <mailto:security@phpmyadmin.net>`_ innan du "
+"publicerar det. Då kan vi förbereda en rättning och ge ut den tillsammans "
+"med ditt meddelande. Du får också ett erkännande i vårt säkerhetsmeddelande. "
+"Du kan om du vill kryptera rapporten med PGP-nyckeln ``DA68AB39218AB947`` "
+"med följande fingeravtryck:"
 
 #: ../phpmyadmin/docs/security.rst:106
 msgid ""
@@ -15683,6 +15726,9 @@ msgid ""
 "available on our download server or using `Keybase <https://keybase.io/"
 "phpmyadmin_sec>`_."
 msgstr ""
+"Nyckeln kan hämtas från nyckelservern eller från vår nedladdningsserver i "
+"`phpMyAdmins nyckelring <https://files.phpmyadmin.net/phpmyadmin.keyring>`_, "
+"eller via `Keybase <https://keybase.io/phpmyadmin_sec>`_."
 
 #: ../phpmyadmin/docs/security.rst:110
 msgid ""
@@ -15692,6 +15738,10 @@ msgid ""
 "`hardening label <https://github.com/phpmyadmin/phpmyadmin/labels/"
 "hardening>`_."
 msgstr ""
+"Om du har förslag på hur phpMyAdmin kan göras säkrare kan du rapportera dem "
+"i vår `ärendehanterare <https://github.com/phpmyadmin/phpmyadmin/issues>`_. "
+"Befintliga förbättringsförslag finns under etiketten `hardening <https://"
+"github.com/phpmyadmin/phpmyadmin/labels/hardening>`_."
 
 #: ../phpmyadmin/docs/settings.rst:2
 msgid "Configuring phpMyAdmin"
@@ -15710,6 +15760,9 @@ msgid ""
 "in :ref:`config`. This is only way to configure connections to databases and "
 "other system wide settings."
 msgstr ""
+"De globala inställningarna kan anges i :file:`config.inc.php` enligt "
+"beskrivningen i :ref:`config`. Det är det enda sättet att konfigurera "
+"databasanslutningar och andra systemövergripande inställningar."
 
 #: ../phpmyadmin/docs/settings.rst:12
 msgid ""
@@ -15728,6 +15781,11 @@ msgid ""
 "local storage will be automatically offered for loading upon your login to "
 "phpMyAdmin."
 msgstr ""
+"Du kan också spara användarkonfigurationen för senare bruk genom att hämta "
+"den som en fil eller spara den i webbläsarens lokala lagring. Båda "
+"alternativen finns på fliken :guilabel:`Settings`. När du loggar in i "
+"phpMyAdmin erbjuds du automatiskt att läsa in inställningarna som sparats "
+"lokalt i webbläsaren."
 
 #: ../phpmyadmin/docs/setup.rst:4
 msgid "Installation"
@@ -17584,6 +17642,8 @@ msgid ""
 "It is recommended to use SSL when connecting to remote database server. "
 "There are several configuration options involved in the SSL setup:"
 msgstr ""
+"SSL rekommenderas vid anslutning till en fjärrdatabasserver. Flera "
+"konfigurationsalternativ ingår i SSL-konfigurationen:"
 
 #: ../phpmyadmin/docs/setup.rst:1291
 msgid ""
@@ -17591,6 +17651,9 @@ msgid ""
 "will be encrypted, but there is not authentication of the connection - you "
 "can not verify that you are talking to the right server."
 msgstr ""
+"Anger om SSL ska användas. Om du bara aktiverar detta krypteras "
+"anslutningen, men den autentiseras inte. Du kan då inte verifiera att du "
+"kommunicerar med rätt server."
 
 #: ../phpmyadmin/docs/setup.rst:1294
 msgid ""
