@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 17:09+0000\n"
+"PO-Revision-Date: 2026-12-26 17:10+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -1850,6 +1850,12 @@ msgid ""
 "phpMyAdmin to use it. All users will then be able to use the features "
 "without need to have direct access to :ref:`linked-tables`."
 msgstr ""
+"Det här särskilda kontot används för att komma åt :ref:`linked-tables`. Du "
+"behöver det inte om det bara finns en användare. Om flera delar på "
+"phpMyAdmin rekommenderas däremot att endast detta konto får åtkomst till "
+":ref:`linked-tables` och att phpMyAdmin konfigureras att använda kontot. Då "
+"kan alla användare nyttja funktionerna utan direkt åtkomst till :ref:`linked-"
+"tables`."
 
 # 6ac5daadb29548a3874c3217914c2fb4
 #: ../phpmyadmin/docs/config.rst:551
@@ -1864,6 +1870,11 @@ msgid ""
 "['controlhost']`, :config:option:`$cfg['Servers'][$i]"
 "['controlport']`, :config:option:`$cfg['Servers'][$i]['control_*']`"
 msgstr ""
+":ref:`setup`, :ref:`authentication_modes`, :ref:`linked-tables`, "
+":config:option:`$cfg['Servers'][$i]['pmadb']`, "
+":config:option:`$cfg['Servers'][$i]['controlhost']`, "
+":config:option:`$cfg['Servers'][$i]['controlport']`, "
+":config:option:`$cfg['Servers'][$i]['control_*']`"
 
 #: ../phpmyadmin/docs/config.rst:566
 msgid "mixed"
@@ -1874,12 +1885,17 @@ msgid ""
 "You can change any MySQL connection setting for control link (used to "
 "access :ref:`linked-tables`) using configuration prefixed with ``control_``."
 msgstr ""
+"Du kan ändra alla inställningar för MySQL-kontrollanslutningen (som används "
+"för att komma åt :ref:`linked-tables`) med konfigurationsalternativ som har "
+"prefixet ``control_``."
 
 #: ../phpmyadmin/docs/config.rst:573
 msgid ""
 "This can be used to change any aspect of the control connection, which by "
 "default uses same parameters as the user one."
 msgstr ""
+"Med detta kan du ändra alla aspekter av kontrollanslutningen, som normalt "
+"använder samma parametrar som användarens anslutning."
 
 #: ../phpmyadmin/docs/config.rst:576
 msgid "For example you can configure SSL for the control connection:"
@@ -3580,6 +3596,9 @@ msgid ""
 "this. If you want to prohibit users from dropping databases, revoke their "
 "corresponding DROP privilege."
 msgstr ""
+"Det här är ingen säkerhetsåtgärd eftersom det alltid finns sätt att kringgå "
+"den. Om du vill hindra användare från att ta bort databaser ska du återkalla "
+"deras motsvarande DROP-behörighet."
 
 # a091fa0348a14615860362e034aa1dc3
 #: ../phpmyadmin/docs/config.rst:1849
@@ -5504,6 +5523,8 @@ msgid ""
 "If PHP is running in safe mode, all directories must be owned by the same "
 "user as the owner of the phpMyAdmin scripts."
 msgstr ""
+"Om PHP körs i säkert läge måste alla kataloger ägas av samma användare som "
+"äger phpMyAdmin-skripten."
 
 #: ../phpmyadmin/docs/config.rst:3387
 msgid ""
@@ -5511,6 +5532,9 @@ msgid ""
 "``open_basedir`` restriction, you need to create a temporary directory in "
 "some directory accessible by the PHP interpreter."
 msgstr ""
+"Om katalogen där phpMyAdmin är installerat omfattas av en ``open_basedir``-"
+"begränsning behöver du skapa en tillfällig katalog på en plats som PHP-"
+"tolken kan komma åt."
 
 #: ../phpmyadmin/docs/config.rst:3391
 msgid ""
@@ -5522,6 +5546,12 @@ msgid ""
 "possible. However as long as the directory is accessible by web server, an "
 "attacker can guess filenames to download the files."
 msgstr ""
+"Av säkerhetsskäl bör alla kataloger ligga utanför det katalogträd som "
+"webbservern publicerar. Om du måste publicera katalogen begränsar du "
+"åtkomsten via webbserverns konfiguration (till exempel med .htaccess eller "
+"web.config), eller placerar åtminstone en tom :file:`index.html` där så att "
+"kataloginnehållet inte kan listas. Så länge webbservern har åtkomst till "
+"katalogen kan dock en angripare gissa filnamnen och hämta filerna."
 
 #: ../phpmyadmin/docs/config.rst:3404
 msgid ""
@@ -5563,6 +5593,8 @@ msgid ""
 "Please see top of this chapter (:ref:`web-dirs`) for instructions how to "
 "setup this directory and how to make its usage secure."
 msgstr ""
+"Se början av det här kapitlet (:ref:`web-dirs`) för anvisningar om hur du "
+"skapar katalogen och använder den säkert."
 
 #: ../phpmyadmin/docs/config.rst:3428
 msgid "See :ref:`faq1_16` for alternatives."
@@ -8998,6 +9030,10 @@ msgid ""
 "downloads/>`_ page offers older phpMyAdmin versions (which may have become "
 "unsupported)."
 msgstr ""
+"För `MySQL <https://www.mysql.com/>`_ stöds version 5.5 och senare. För "
+"äldre MySQL-versioner finns äldre versioner av phpMyAdmin på vår sida för "
+"`hämtningar <https://www.phpmyadmin.net/downloads/>`_ (de kan ha upphört att "
+"få stöd)."
 
 #: ../phpmyadmin/docs/faq.rst:201
 msgid ""
@@ -12757,6 +12793,13 @@ msgid ""
 "length and feel it is the responsibility of the spreadsheet program to "
 "properly parse and sanitize such data on input instead."
 msgstr ""
+"CSV-filer som phpMyAdmin skapar kan innehålla text som ett kalkylprogram "
+"tolkar som en formel. Vi anser dock inte att det är rätt att specialkoda "
+"dessa fält. Det finns inget sätt att på ett tillförlitligt sätt skilja "
+"önskad text från en formel som bör specialkodas. CSV är dessutom ett "
+"textformat där funktionsdefinitioner inte ska tolkas. Vi har diskuterat "
+"detta ingående och anser att det är kalkylprogrammets ansvar att tolka och "
+"sanera sådana data vid inläsningen."
 
 #: ../phpmyadmin/docs/faq.rst:2290
 msgid ""
@@ -13378,12 +13421,16 @@ msgid ""
 "The PHP `mbstring` functions provide support for languages represented by "
 "multi-byte character sets, most notably UTF-8."
 msgstr ""
+"PHP:s `mbstring`-funktioner ger stöd för språk som använder flerbyte-"
+"teckenuppsättningar, framför allt UTF-8."
 
 #: ../phpmyadmin/docs/glossary.rst:212
 msgid ""
 "If you have troubles installing this extension, please "
 "follow :ref:`faqmysql`, it provides useful hints."
 msgstr ""
+"Om du har problem med att installera tillägget kan du följa :ref:`faqmysql`, "
+"som innehåller användbara tips."
 
 #: ../phpmyadmin/docs/glossary.rst:214
 msgid "<https://www.php.net/manual/en/book.mbstring.php>"
@@ -13635,6 +13682,9 @@ msgid ""
 "check the primary key radio buttons for each field you wish to be part of "
 "the primary key)."
 msgstr ""
+"Du kan skapa primärnyckeln samtidigt som du skapar tabellen. Markera i "
+"phpMyAdmin alternativknapparna för primärnyckel för de fält som ska ingå i "
+"den."
 
 #: ../phpmyadmin/docs/glossary.rst:312
 msgid ""
@@ -13642,6 +13692,9 @@ msgid ""
 "`CREATE` `INDEX` (in phpMyAdmin you can just click on 'add index' on the "
 "table structure page below the listed fields)."
 msgstr ""
+"Du kan också lägga till en primärnyckel i en befintlig tabell med `ALTER` "
+"`TABLE` eller `CREATE` `INDEX`. I phpMyAdmin kan du klicka på 'add index' "
+"under fältlistan på tabellens struktursida."
 
 # 56fa17f1e1f14625b2959aae8f4a0c7a
 #: ../phpmyadmin/docs/glossary.rst:315
@@ -13730,12 +13783,17 @@ msgid ""
 "called storage engines or table types. phpMyAdmin allows a user to change "
 "their storage engine for a particular table through the operations tab."
 msgstr ""
+"MySQL kan lagra data på disk i flera olika format som kallas lagringsmotorer "
+"eller tabelltyper. I phpMyAdmin kan du byta lagringsmotor för en viss tabell "
+"på fliken för åtgärder."
 
 #: ../phpmyadmin/docs/glossary.rst:349
 msgid ""
 "Common table types are InnoDB and MyISAM, though many others exist and may "
 "be desirable in some situations."
 msgstr ""
+"Vanliga tabelltyper är InnoDB och MyISAM, men det finns många andra som kan "
+"vara lämpliga i vissa sammanhang."
 
 #: ../phpmyadmin/docs/glossary.rst:352
 msgid ""
@@ -15464,6 +15522,8 @@ msgid ""
 "the `openSUSE Build Service <https://software.opensuse.org/package/"
 "phpMyAdmin>`_."
 msgstr ""
+"phpMyAdmin finns redan för openSUSE. Installera bara paketen från `openSUSE "
+"Build Service <https://software.opensuse.org/package/phpMyAdmin>`_."
 
 # a97fc68e193b4749ac024e0b7406a642
 #: ../phpmyadmin/docs/setup.rst:46
@@ -16889,6 +16949,8 @@ msgid ""
 "As mentioned in the :ref:`require` section, having the ``openssl`` extension "
 "will speed up access considerably, but is not required."
 msgstr ""
+"Som nämns i avsnittet :ref:`require` går åtkomsten betydligt snabbare med "
+"tillägget ``openssl``, men det krävs inte."
 
 #: ../phpmyadmin/docs/setup.rst:1148
 msgid "Signon authentication mode"
