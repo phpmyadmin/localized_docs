@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 09:55+0000\n"
+"PO-Revision-Date: 2026-12-26 09:57+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -3009,6 +3009,10 @@ msgid ""
 "which does not match an Allow directive or does match a Deny directive will "
 "be denied access to the server."
 msgstr ""
+"Om regelordningen är ``'allow,deny'`` tillämpas först alla tillåtelseregler "
+"och sedan nekandereglerna. Åtkomst nekas som standard. Alla klienter som "
+"inte matchar ett tillåtelsedirektiv eller som matchar ett nekandedirektiv "
+"nekas åtkomst till servern."
 
 # 1c9c776937f74c39a40222163ba8bccf
 #: ../phpmyadmin/docs/config.rst:1408
@@ -3020,6 +3024,11 @@ msgid ""
 "Allow/Deny rules, and was available in Apache by specifying allow and deny "
 "rules without setting any order."
 msgstr ""
+"Om regelordningen är ``'explicit'`` sker auktoriseringen ungefär som med "
+"ordningen 'deny,allow', med tillägget att kombinationen värd/användarnamn "
+"**måste** finnas i *allow*-reglerna och saknas i *deny*-reglerna. Detta är "
+"det **säkraste** sättet att använda Allow/Deny-regler och kunde användas i "
+"Apache genom att ange allow- och deny-regler utan någon ordning."
 
 # aa3b0b995ace406fb0568e5684f0d33a
 #: ../phpmyadmin/docs/config.rst:1416
@@ -3027,12 +3036,14 @@ msgid ""
 "Please also see :config:option:`$cfg['TrustedProxies']` for detecting IP "
 "address behind proxies."
 msgstr ""
+"Se även :config:option:`$cfg['TrustedProxies']` för identifiering av IP-"
+"adresser bakom proxyservrar."
 
 # 4915cab5ba444107a42677149fc8e7bf
 # cab43866eb264546aed93130527e0ff1
 #: ../phpmyadmin/docs/config.rst:1422
 msgid "array of strings"
-msgstr ""
+msgstr "array med strängar"
 
 #: ../phpmyadmin/docs/config.rst:1423 ../phpmyadmin/docs/config.rst:1540
 #: ../phpmyadmin/docs/config.rst:3070 ../phpmyadmin/docs/config.rst:3637
@@ -3041,7 +3052,7 @@ msgstr ""
 
 #: ../phpmyadmin/docs/config.rst:1425
 msgid "The general format for the rules is as such:"
-msgstr ""
+msgstr "Reglernas allmänna format är följande"
 
 # 26c8eb061e8c4bb18a1dc171492f3f8a
 #: ../phpmyadmin/docs/config.rst:1431
@@ -3049,6 +3060,8 @@ msgid ""
 "If you wish to match all users, it is possible to use a ``'%'`` as a "
 "wildcard in the *username* field."
 msgstr ""
+"Om du vill matcha alla användare kan du använda ``'%'`` som jokertecken i "
+"fältet *username*."
 
 #: ../phpmyadmin/docs/config.rst:1434
 msgid ""
@@ -3064,6 +3077,9 @@ msgid ""
 "all'`` if your rule order is set to ``'deny,allow'`` or ``'deny % from "
 "all'`` if your rule order is set to ``'allow,deny'`` or ``'explicit'``."
 msgstr ""
+"En tom regellista motsvarar antingen ``'allow % from all'`` om "
+"regelordningen är ``'deny,allow'`` eller ``'deny % from all'`` om ordningen "
+"är ``'allow,deny'`` eller ``'explicit'``."
 
 #: ../phpmyadmin/docs/config.rst:1451
 msgid "For the :term:`IP Address` matching system, the following work:"
@@ -3083,26 +3099,29 @@ msgid ""
 "``xxx.xxx.xxx.xxx/nn`` (CIDR, Classless Inter-Domain Routing type :term:`IP` "
 "addresses)"
 msgstr ""
+"``xxx.xxx.xxx.xxx/nn`` (CIDR, :term:`IP`-adresser enligt Classless Inter-"
+"Domain Routing)"
 
 #: ../phpmyadmin/docs/config.rst:1458 ../phpmyadmin/docs/config.rst:1468
 msgid "But the following does not work:"
-msgstr ""
+msgstr "Men följande fungerar inte"
 
 # a59548f91c8a4976ba023367d57ac816
 #: ../phpmyadmin/docs/config.rst:1460
 msgid "``xxx.xxx.xxx.xx[yyy-zzz]`` (partial :term:`IP` address range)"
-msgstr ""
+msgstr "``xxx.xxx.xxx.xx[yyy-zzz]`` (del av ett :term:`IP`-adressintervall)"
 
 # 84746ed0e9654e4fb427d1f47140eb26
 #: ../phpmyadmin/docs/config.rst:1462
 msgid "For :term:`IPv6` addresses, the following work:"
-msgstr ""
+msgstr "För :term:`IPv6`-adresser fungerar följande"
 
 # be55517ac83a42dc81ed5f7e2593251a
 #: ../phpmyadmin/docs/config.rst:1464
 msgid ""
 "``xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx`` (an exact :term:`IPv6` address)"
 msgstr ""
+"``xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx`` (en exakt :term:`IPv6`-adress)"
 
 # 30a66a9159a44f29805caf412ef81fa5
 #: ../phpmyadmin/docs/config.rst:1465
@@ -3110,6 +3129,8 @@ msgid ""
 "``xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:[yyyy-zzzz]`` (an :term:`IPv6` address "
 "range)"
 msgstr ""
+"``xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:[yyyy-zzzz]`` (ett :term:`IPv6`-"
+"adressintervall)"
 
 # 0b26daba53664365afb6b63b76aaa628
 #: ../phpmyadmin/docs/config.rst:1466
@@ -3117,6 +3138,8 @@ msgid ""
 "``xxxx:xxxx:xxxx:xxxx/nn`` (CIDR, Classless Inter-Domain Routing "
 "type :term:`IPv6` addresses)"
 msgstr ""
+"``xxxx:xxxx:xxxx:xxxx/nn`` (CIDR, :term:`IPv6`-adresser enligt Classless "
+"Inter-Domain Routing)"
 
 # 851f134964314623bcc3936f36f14879
 #: ../phpmyadmin/docs/config.rst:1470
@@ -3124,6 +3147,8 @@ msgid ""
 "``xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx[yyy-zzz]`` (partial :term:`IPv6` "
 "address range)"
 msgstr ""
+"``xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx[yyy-zzz]`` (del av ett :term:`IPv6`-"
+"adressintervall)"
 
 #: ../phpmyadmin/docs/config.rst:1472
 #, fuzzy
@@ -3152,6 +3177,13 @@ msgid ""
 "username and password, accepting single parameter of existing username (can "
 "be empty). See :file:`examples/signon-script.php` for an example:"
 msgstr ""
+"Namnet på PHP-skriptet som ska läsas in och köras för att hämta "
+"inloggningsuppgifter. Detta är ett alternativ till sessionsbaserad "
+"engångsinloggning. Skriptet måste tillhandahålla en funktion med namnet "
+"``get_login_credentials`` som returnerar en lista med användarnamn och "
+"lösenord. Funktionen tar en enda parameter med det befintliga "
+"användarnamnet, som kan vara tomt. Se :file:`examples/signon-script.php` för "
+"ett exempel"
 
 #: ../phpmyadmin/docs/config.rst:1523 ../phpmyadmin/docs/config.rst:1535
 #: ../phpmyadmin/docs/config.rst:1552 ../phpmyadmin/docs/config.rst:1563
@@ -3166,6 +3198,10 @@ msgid ""
 "which phpMyAdmin uses internally. Takes effect only "
 "if :config:option:`$cfg['Servers'][$i]['SignonScript']` is not configured."
 msgstr ""
+"Namnet på sessionen som ska användas för autentiseringsmetoden signon. "
+"Använd något annat än ``phpMyAdmin``, eftersom phpMyAdmin använder den "
+"sessionen internt. Detta gäller bara om "
+":config:option:`$cfg['Servers'][$i]['SignonScript']` inte har konfigurerats."
 
 #: ../phpmyadmin/docs/config.rst:1544
 msgid ""
@@ -3185,6 +3221,8 @@ msgid ""
 ":term:`URL` where user will be redirected to log in for signon "
 "authentication method. Should be absolute including protocol."
 msgstr ""
+":term:`URL` dit användaren omdirigeras för inloggning med "
+"autentiseringsmetoden signon. Den bör vara absolut och innehålla protokollet."
 
 # 631486cb986e465682085a4959a74b7a
 #: ../phpmyadmin/docs/config.rst:1570
@@ -3192,6 +3230,8 @@ msgid ""
 ":term:`URL` where user will be redirected after logout (doesn't affect "
 "config authentication method). Should be absolute including protocol."
 msgstr ""
+":term:`URL` dit användaren omdirigeras efter utloggning. Detta påverkar inte "
+"autentiseringsläget config. Den bör vara absolut och innehålla protokollet."
 
 #: ../phpmyadmin/docs/config.rst:1581
 msgid ""
@@ -3208,7 +3248,7 @@ msgstr ""
 # bd3481320ba7431eb4e560a9df3a9f52
 #: ../phpmyadmin/docs/config.rst:1589
 msgid "Generic settings"
-msgstr ""
+msgstr "Allmänna inställningar"
 
 #: ../phpmyadmin/docs/config.rst:1596
 msgid ""
@@ -3222,7 +3262,7 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:1601 ../phpmyadmin/docs/config.rst:2232
 #: ../phpmyadmin/docs/config.rst:2891
 msgid "1"
-msgstr ""
+msgstr "1"
 
 # 10e25a6cd58f409a9435e88041cc4b8f
 #: ../phpmyadmin/docs/config.rst:1603
@@ -3232,6 +3272,10 @@ msgid ""
 "to that server when phpMyAdmin is started, or set it to 0 to be given a list "
 "of servers without logging in."
 msgstr ""
+"Om du har konfigurerat flera servrar kan du sätta "
+":config:option:`$cfg['ServerDefault']` till en av dem för att ansluta "
+"automatiskt när phpMyAdmin startas, eller till 0 för att visa en serverlista "
+"utan inloggning."
 
 # 1490252a592c477286164df76de3f7ea
 #: ../phpmyadmin/docs/config.rst:1608
@@ -3240,6 +3284,8 @@ msgid ""
 "configured, :config:option:`$cfg['ServerDefault']` MUST be set to that "
 "server."
 msgstr ""
+"Om du bara har konfigurerat en server MÅSTE "
+":config:option:`$cfg['ServerDefault']` vara inställd på den servern."
 
 #: ../phpmyadmin/docs/config.rst:1616
 msgid ""
@@ -3250,26 +3296,21 @@ msgstr ""
 # 6775d10eef324b82a91fa123c3ddb589
 #: ../phpmyadmin/docs/config.rst:1621
 msgid "This setting can be adjusted by your vendor."
-msgstr ""
+msgstr "Din leverantör kan justera den här inställningen."
 
 # 74fd09951457412baabf95bb485d8c00
 #: ../phpmyadmin/docs/config.rst:1628
-#, fuzzy
-#| msgid ""
-#| "The url of the proxy to be used when retrieving the information about the "
-#| "latest version of phpMyAdmin. You need this if the server where "
-#| "phpMyAdmin is installed does not have direct access to the internet. The "
-#| "format is: \"hostname:portnumber\""
 msgid ""
 "The url of the proxy to be used when phpmyadmin needs to access the outside "
 "internet such as when retrieving the latest version info or submitting error "
 "reports.  You need this if the server where phpMyAdmin is installed does not "
 "have direct access to the internet. The format is: \"hostname:portnumber\""
 msgstr ""
-"Webbadressen till den proxyserver som ska användas när du hämtar information "
-"om den senaste versionen av phpMyAdmin. Du behöver denna om servern där "
-"phpMyAdmin installeras inte har direkt tillgång till Internet. Formatet är: "
-"\"värdnamn:portnummer\""
+"Webbadressen till proxyservern som ska användas när phpMyAdmin behöver nå "
+"internet, till exempel för att hämta information om den senaste versionen "
+"eller skicka felrapporter. Du behöver detta om servern där phpMyAdmin är "
+"installerat saknar direkt internetåtkomst. Formatet är "
+"\"hostname:portnumber\""
 
 # a0943c912abc4a62ab4f73b1f97b040a
 #: ../phpmyadmin/docs/config.rst:1639
