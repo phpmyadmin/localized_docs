@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 18:02+0000\n"
+"PO-Revision-Date: 2026-12-26 18:03+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -2128,6 +2128,12 @@ msgid ""
 "either :config:option:`$cfg['Servers'][$i]['verbose']` "
 "or :config:option:`$cfg['Servers'][$i]['host']` will be used."
 msgstr ""
+"När :config:option:`$cfg['Servers'][$i]['auth_type']` är satt till "
+"``'http'`` kan du i det här fältet ange ett eget område för :term:`HTTP`-"
+"basautentisering som visas för användaren. Om du inte anger något "
+"uttryckligen används ”phpMyAdmin ” tillsammans med värdet för antingen "
+":config:option:`$cfg['Servers'][$i]['verbose']` eller "
+":config:option:`$cfg['Servers'][$i]['host']`."
 
 #: ../phpmyadmin/docs/config.rst:641
 msgid ""
@@ -3486,6 +3492,14 @@ msgid ""
 "as the other application uses. Takes effect only "
 "if :config:option:`$cfg['Servers'][$i]['SignonScript']` is not configured."
 msgstr ""
+"En associativ array med parametrar för sessionskakor från ett annat "
+"autentiseringssystem. Den behövs inte om det andra systemet inte använder "
+"``session_set_cookie_params()``. Nycklarna bör omfatta ``'lifetime'``, "
+"``'path'``, ``'domain'``, ``'secure'`` eller ``'httponly'``. Giltiga värden "
+"anges i `session_get_cookie_params <https://www.php.net/manual/en/ "
+"function.session-get-cookie-params.php>`_ och bör sättas till samma värden "
+"som det andra programmet använder. Detta gäller bara om "
+":config:option:`$cfg['Servers'][$i]['SignonScript']` inte har konfigurerats."
 
 # 781f4940aee342e39781ee60a4edf306
 #: ../phpmyadmin/docs/config.rst:1559
@@ -3571,6 +3585,8 @@ msgid ""
 "Enables check for latest versions using JavaScript on the main phpMyAdmin "
 "page or by directly accessing ``index.php?route=/version-check``."
 msgstr ""
+"Aktiverar kontroll av nya versioner med JavaScript på phpMyAdmins huvudsida "
+"eller genom direkt åtkomst till ``index.php?route=/version-check``."
 
 # 6775d10eef324b82a91fa123c3ddb589
 #: ../phpmyadmin/docs/config.rst:1621
@@ -3810,6 +3826,8 @@ msgid ""
 "You can also use any string as in :file:`php.ini`, eg. ``'16M'``. Ensure you "
 "don't omit the suffix (16 means 16 bytes!)"
 msgstr ""
+"Du kan också använda valfri sträng enligt formatet i :file:`php.ini`, till "
+"exempel ``'16M'``. Glöm inte suffixet, eftersom 16 betyder 16 byte."
 
 #: ../phpmyadmin/docs/config.rst:1790
 msgid ""
@@ -3977,6 +3995,13 @@ msgid ""
 "an encryption key. It will be used internally by the :term:`Sodium` "
 "extension: you won't be prompted for this encryption key."
 msgstr ""
+"Autentiseringsläget ``'cookie'`` i "
+":config:option:`$cfg['Servers'][$i]['auth_type']` använder tillägget "
+":term:`Sodium` för att kryptera kakorna (se :term:`Cookie`). Om du använder "
+"``'cookie'`` i :config:option:`$cfg['Servers'][$i]['auth_type']` anger du "
+"här en sträng med slumpmässiga byte som ska användas som krypteringsnyckel. "
+"Den används internt av tillägget :term:`Sodium` och du får ingen uppmaning "
+"att ange nyckeln."
 
 #: ../phpmyadmin/docs/config.rst:1933
 msgid ""
@@ -4449,6 +4474,11 @@ msgid ""
 "such as ``'./index.php?route=/server/sql?'``. For external URLs, you should "
 "include URL protocol schemes (``http`` or ``https``) with absolute URLs."
 msgstr ""
+"Ange den :term:`URL` som logotypen i navigeringspanelen ska peka på. Detta "
+"är särskilt användbart med egna teman som ändrar den. För relativa eller "
+"interna URL:er behöver du inledande ``./`` eller avslutande tecken ``?``, "
+"till exempel ``'./index.php?route=/server/sql?'``. För externa absoluta "
+"URL:er bör du ange protokollschemat (``http`` eller ``https``)."
 
 #: ../phpmyadmin/docs/config.rst:2292
 msgid ""
@@ -5373,6 +5403,9 @@ msgid ""
 "defined. The corresponding language file needs to be in ``locale/*code*/"
 "LC_MESSAGES/phpmyadmin.mo``."
 msgstr ""
+"Anger standardspråket om det inte har valts av webbläsaren eller användaren. "
+"Motsvarande språkfil måste finnas i ``locale/*code*/LC_MESSAGES/"
+"phpmyadmin.mo``."
 
 # a967da6ab83b478b85da3e1cb9b32003
 #: ../phpmyadmin/docs/config.rst:2973
@@ -5399,6 +5432,8 @@ msgid ""
 "Force language to use. The corresponding language file needs to be in "
 "``locale/*code*/LC_MESSAGES/phpmyadmin.mo``."
 msgstr ""
+"Tvingar användning av det angivna språket. Motsvarande språkfil måste finnas "
+"i ``locale/*code*/LC_MESSAGES/phpmyadmin.mo``."
 
 # 52ccab1cb85246ce843594b9ebf49fec
 #: ../phpmyadmin/docs/config.rst:2993
@@ -5424,10 +5459,12 @@ msgid ""
 "``'auto'`` - automatically use available one (first is tested ``iconv``, "
 "then ``mbstring``)"
 msgstr ""
+"``'auto'`` – använd automatiskt det som finns tillgängligt. Först testas "
+"``iconv``, sedan ``mbstring``"
 
 #: ../phpmyadmin/docs/config.rst:3006
 msgid "``'iconv'`` - use iconv or ``libiconv`` functions"
-msgstr ""
+msgstr "``'iconv'`` – använd funktionerna i iconv eller ``libiconv``"
 
 #: ../phpmyadmin/docs/config.rst:3007
 msgid "``'mb'`` - use :term:`mbstring` extension"
@@ -10461,6 +10498,8 @@ msgid ""
 ":file:`./resources/locale/` folder, or unused subfolders (interface "
 "translations)"
 msgstr ""
+"Katalogen :file:`./resources/locale/` eller oanvända underkataloger "
+"(gränssnittsöversättningar)"
 
 #: ../phpmyadmin/docs/faq.rst:691
 msgid ""
@@ -10476,7 +10515,7 @@ msgstr ":file:`./app/language_stats.inc.php` (översättningsstatistik)"
 
 #: ../phpmyadmin/docs/faq.rst:693
 msgid ":file:`./docs/` (documentation)"
-msgstr ""
+msgstr ":file:`./docs/` (dokumentation)"
 
 #: ../phpmyadmin/docs/faq.rst:694
 msgid ":file:`./setup/` (setup script)"
