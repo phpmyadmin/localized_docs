@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs VERSION\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-04-06 10:28+0200\n"
-"PO-Revision-Date: 2026-12-26 17:24+0000\n"
+"PO-Revision-Date: 2026-12-26 17:25+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -172,6 +172,9 @@ msgid ""
 "and timeline charts (only the chart types applicable for current series "
 "selection are offered)."
 msgstr ""
+"Diagramtyp: Här väljer du diagramtyp. Liggande och stående stapeldiagram, "
+"linjediagram, splinediagram, ytdiagram, cirkeldiagram och tidslinjediagram "
+"stöds. Bara de typer som passar det aktuella serievalet visas."
 
 #: ../phpmyadmin/docs/charts.rst:16
 msgid "X-axis: Allows to choose the field for the main axis."
@@ -198,6 +201,8 @@ msgid ""
 "Start row and a number of rows: Allows generating charts only for a "
 "specified number of rows of the results set."
 msgstr ""
+"Startrad och antal rader: Här kan du begränsa diagrammet till ett angivet "
+"antal rader i resultatmängden."
 
 #: ../phpmyadmin/docs/charts.rst:25
 msgid "Chart implementation"
@@ -2182,6 +2187,9 @@ msgid ""
 "syntax <https://www.php.net/manual/en/reference.pcre.pattern.syntax.php>`_ "
 "portion of the PHP reference manual."
 msgstr ""
+"Mer information om reguljära uttryck finns i avsnittet `PCRE-mönstersyntax "
+"<https://www.php.net/manual/en/reference.pcre.pattern.syntax.php>`_ i PHP:s "
+"referenshandbok."
 
 #: ../phpmyadmin/docs/config.rst:752
 msgid ""
@@ -3575,6 +3583,8 @@ msgid ""
 "Path for storing session data (`session\\_save\\_path PHP parameter <https://"
 "www.php.net/session_save_path>`_)."
 msgstr ""
+"Sökväg för lagring av sessionsdata (`PHP-parametern session\\_save\\_path "
+"<https://www.php.net/session_save_path>`_)."
 
 #: ../phpmyadmin/docs/config.rst:1765
 msgid ""
@@ -3888,6 +3898,12 @@ msgid ""
 "So it is a good idea to set ``session.gc_maxlifetime`` at least to the same "
 "value of :config:option:`$cfg['LoginCookieValidity']`."
 msgstr ""
+"Ange hur länge en inloggningskaka är giltig. Observera att PHP-inställningen "
+"`session.gc\\_maxlifetime <https://www.php.net/manual/en/"
+"session.configuration.php#ini.session.gc- maxlifetime>`_ kan begränsa "
+"sessionens giltighet. Om sessionen förloras blir även inloggningskakan "
+"ogiltig. Det är därför lämpligt att sätta ``session.gc_maxlifetime`` till "
+"minst samma värde som :config:option:`$cfg['LoginCookieValidity']`."
 
 # e65cda780b98443fbbafd9e5e3bb2d92
 # c011b5d7cce34c5c909c77c12e52de5e
@@ -5190,6 +5206,11 @@ msgid ""
 "documentati on/libiconv-1.15/iconv_open.3.html>`_ for details. By default "
 "``//TRANSLIT`` is used, so that invalid characters will be transliterated."
 msgstr ""
+"Ange några parametrar för iconv som används vid konvertering av "
+"teckenuppsättningar. Se `iconv-dokumentationen <https://www.gnu.org/savannah-"
+"checkouts/gnu/libiconv/documentati on/libiconv-1.15/iconv_open.3.html>`_ för "
+"mer information. Som standard används ``//TRANSLIT`` så att ogiltiga tecken "
+"translittereras."
 
 #: ../phpmyadmin/docs/config.rst:3033
 msgid "array [list of strings]"
@@ -6489,6 +6510,8 @@ msgid ""
 "phpMyAdmin includes several third-party libraries which come under their "
 "respective licenses."
 msgstr ""
+"phpMyAdmin innehåller flera tredjepartsbibliotek som omfattas av sina "
+"respektive licenser."
 
 #: ../phpmyadmin/docs/copyright.rst:37
 msgid ""
@@ -9218,6 +9241,15 @@ msgid ""
 "are located in the `MySQL Documentation <https://dev.mysql.com/doc/refman/"
 "5.7/en/common-errors.html>`_."
 msgstr ""
+"Du försökte ansluta till MySQL med ett gammalt MySQL-klientbibliotek. Du kan "
+"kontrollera bibliotekets version i utdata från phpinfo(). I allmänhet bör "
+"det ha minst samma delversion som servern, vilket nämns i :ref:`faq1_17`. "
+"Problemet orsakas vanligen av MySQL 4.1 eller senare. MySQL ändrade "
+"autentiseringens hashfunktion och PHP försöker använda den gamla metoden. "
+"Den riktiga lösningen är att använda `mysqli-tillägget <https://www.php.net/"
+"mysqli>`_ med ett klientbibliotek som passar din MySQL-installation. Mer "
+"information och flera tillfälliga lösningar finns i `MySQL-dokumentationen "
+"<https://dev.mysql.com/doc/refman/5.7/en/common-errors.html>`_."
 
 # 03ff6368091640a980151e951a41404c
 #: ../phpmyadmin/docs/faq.rst:223
@@ -10886,6 +10918,9 @@ msgid ""
 "12232>`_, `MySQL documentation note <https://www.php.net/manual/en/"
 "mysqli.real-connect.php#refsect1-mysqli.real-connect-notes>`_"
 msgstr ""
+"`phpMyAdmin-ärende 12232 <https://github.com/phpmyadmin/phpmyadmin/issues/"
+"12232>`_, `Anmärkning i MySQL-dokumentationen <https://www.php.net/manual/en/"
+"mysqli.real-connect.php#refsect1-mysqli.real-connect-notes>`_"
 
 # bc00024405fb4a0e8cc97bd910cb7489
 #: ../phpmyadmin/docs/faq.rst:1143
@@ -12194,6 +12229,11 @@ msgid ""
 "you haven't chosen a table, you can not get the table name), but the "
 "following variables can be used:"
 msgstr ""
+"Överallt där phpMyAdmin accepterar formatsträngar kan du använda expansion "
+"av ``@VARIABLE@`` och formatsträngar för `strftime <https://www.php.net/"
+"strftime>`_. Vilka variabler som kan expanderas beror på sammanhanget. Om du "
+"till exempel inte har valt en tabell kan du inte hämta tabellnamnet. "
+"Följande variabler kan användas:"
 
 #: ../phpmyadmin/docs/faq.rst:1863
 msgid "``@HTTP_HOST@``"
@@ -13147,6 +13187,8 @@ msgid ""
 "a free software/open-source data compression algorithm and program developed "
 "by Julian Seward."
 msgstr ""
+"En fri algoritm och ett program med öppen källkod för datakomprimering, "
+"utvecklade av Julian Seward."
 
 #: ../phpmyadmin/docs/glossary.rst:31
 msgid "<https://en.wikipedia.org/wiki/Bzip2>"
@@ -13335,6 +13377,9 @@ msgid ""
 "or group of columns forming a key of another database row in some (usually "
 "different) table."
 msgstr ""
+"En kolumn eller grupp av kolumner i en databasrad som pekar på en "
+"nyckelkolumn eller grupp av kolumner som bildar en nyckel i en annan "
+"databasrad i en annan, vanligtvis separat, tabell."
 
 #: ../phpmyadmin/docs/glossary.rst:97
 msgid "<https://en.wikipedia.org/wiki/Foreign_key>"
@@ -13522,6 +13567,9 @@ msgid ""
 "Protocol (:term:`IP`), designed to deal with the long-anticipated problem of "
 "its predecessor IPv4 running out of addresses."
 msgstr ""
+"IPv6 (Internet Protocol version 6) är den senaste versionen av Internet "
+"Protocol (:term:`IP`). Det utvecklades för att hantera det sedan länge "
+"förutsedda problemet att föregångaren IPv4 skulle få slut på adresser."
 
 #: ../phpmyadmin/docs/glossary.rst:164
 msgid "<https://en.wikipedia.org/wiki/IPv6>"
@@ -13557,6 +13605,8 @@ msgid ""
 "An Internet service provider is a business or organization that offers users "
 "access to the Internet and related services."
 msgstr ""
+"En internetleverantör är ett företag eller en organisation som ger användare "
+"tillgång till internet och tillhörande tjänster."
 
 #: ../phpmyadmin/docs/glossary.rst:175
 msgid "<https://en.wikipedia.org/wiki/Internet_service_provider>"
@@ -13742,6 +13792,8 @@ msgid ""
 "an Apache module implementing a Fast CGI interface; PHP can be run as a CGI "
 "module, FastCGI, or directly as an Apache module."
 msgstr ""
+"En Apache-modul som implementerar ett Fast CGI-gränssnitt. PHP kan köras som "
+"CGI-modul, FastCGI eller direkt som Apache-modul."
 
 #: ../phpmyadmin/docs/glossary.rst:237
 msgid "<https://en.wikipedia.org/wiki/Mod_proxy>"
@@ -13829,6 +13881,8 @@ msgid ""
 "representing two-dimensional documents in a device-independent and "
 "resolution-independent format."
 msgstr ""
+"Portable Document Format är ett filformat som utvecklats av Adobe Systems "
+"för att återge tvådimensionella dokument oberoende av enhet och upplösning."
 
 #: ../phpmyadmin/docs/glossary.rst:270
 msgid "<https://en.wikipedia.org/wiki/PDF>"
@@ -14210,6 +14264,9 @@ msgid ""
 "unique value for each row.  The first unique key will be treated "
 "as :term:`primary key` if there is no *primary key* defined."
 msgstr ""
+"En unik nyckel är ett index över ett eller flera fält i en tabell som har "
+"ett unikt värde för varje rad. Den första unika nyckeln behandlas som "
+":term:`primary key` om ingen *primärnyckel* har definierats."
 
 # 87cf2b5d7adf46a4a132934551befdd5
 #: ../phpmyadmin/docs/glossary.rst:410
@@ -14257,6 +14314,8 @@ msgid ""
 "language for creating special-purpose markup languages, capable of "
 "describing many different kinds of data."
 msgstr ""
+"Extensible Markup Language är ett allmänt märkspråk som rekommenderas av W3C "
+"för att skapa specialiserade märkspråk och beskriva många olika slags data."
 
 #: ../phpmyadmin/docs/glossary.rst:428
 msgid "<https://en.wikipedia.org/wiki/XML>"
@@ -15571,6 +15630,8 @@ msgid ""
 "When using the cookie authentication (the default), the `openssl <https://"
 "www.php.net/openssl>`_ extension is strongly suggested."
 msgstr ""
+"När du använder cookie-autentisering (standard) rekommenderas starkt "
+"tillägget `openssl <https://www.php.net/openssl>`_."
 
 # fee61d81567941c69fa0aa7c8fb218c0
 #: ../phpmyadmin/docs/require.rst:45
@@ -17727,6 +17788,10 @@ msgid ""
 "example `display_errors <https://www.php.net/manual/en/"
 "errorfunc.configuration.php#ini.display-errors>`_ should be disabled."
 msgstr ""
+"Kontrollera att PHP-konfigurationen följer rekommendationerna för "
+"produktionswebbplatser. Till exempel bör `display_errors <https://"
+"www.php.net/manual/en/errorfunc.configuration.php#ini.display-errors>`_ vara "
+"inaktiverat."
 
 #: ../phpmyadmin/docs/setup.rst:1230
 msgid ""
